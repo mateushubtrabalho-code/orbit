@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbit Gastronomia | Gastronomia de Hotel em Limeira, SP</title>
+  <meta name="description" content="Gastronomia de hotel em Limeira — Não precisa ser hóspede. Café da manhã, almoço e jantar à la carte em ambiente tropical sofisticado.">
+
+  <!-- Preconnect and Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6.5.0 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --cor-primaria:     #4A2010;   /* marrom quente profundo */
+      --cor-secundaria:   #8B4A1E;   /* caramelo médio */
+      --cor-destaque:     #C8903A;   /* âmbar dourado */
+      --cor-bg-escuro:    #2C1A12;   /* marrom café escuro */
+      --cor-bg-claro:     #FBF8F2;   /* pastel bege muito claro */
+      --cor-bg-alternativo: #F0EADF; /* pastel bege intermediário */
+      --cor-texto-escuro: #3A2318;   /* marrom escuro */
+      
+      --fonte-titulo: 'Libre Baskerville', serif;
+      --fonte-corpo: 'Lora', serif;
+
+      --gradiente-marca: linear-gradient(135deg, #2C1A12 0%, #5C2810 52%, #C8903A 100%);
+      --gradiente-cta: linear-gradient(135deg, #8B4A1E 0%, #C8903A 100%);
+      --section-padding: clamp(40px, 5vw, 84px) clamp(16px, 4vw, 32px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--fonte-corpo);
+      background-color: var(--cor-bg-claro);
+      color: var(--cor-texto-escuro);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    section {
+      scroll-margin-top: 70px;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: var(--fonte-titulo);
+      font-weight: 700;
+      line-height: 1.35;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    p {
+      line-height: 1.65;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #C8903A 0%, #E8B86D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-brand {
+      background: var(--gradiente-marca);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--fonte-corpo);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      min-height: 46px;
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      text-align: center;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .btn i {
+      flex-shrink: 0;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--cor-secundaria);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.12);
+      transform: scale(1.02);
+    }
+
+    .btn-gradient {
+      background: var(--gradiente-cta);
+      color: #FFFFFF;
+      border: none;
+      box-shadow: 0 4px 20px rgba(139, 74, 30, 0.35);
+    }
+
+    .btn-gradient:hover {
+      filter: brightness(1.1);
+      transform: scale(1.03);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      color: #FFFFFF;
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+
+    .btn-outline-dark {
+      background-color: transparent;
+      border: 1.5px solid var(--cor-primaria);
+      color: var(--cor-primaria);
+    }
+
+    .btn-outline-dark:hover {
+      background-color: var(--cor-primaria);
+      color: #FFFFFF;
+    }
+
+    .btn-dark-solid {
+      background-color: var(--cor-primaria);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .btn-dark-solid:hover {
+      filter: brightness(1.15);
+    }
+
+    .btn-google-review {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: #FFFFFF;
+      color: var(--cor-primaria);
+      border: 1px solid rgba(74, 32, 16, 0.16);
+      border-radius: 50px;
+      padding: 12px 26px;
+      font-family: var(--fonte-corpo);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(74, 32, 16, 0.06);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+
+    .btn-google-review:hover {
+      border-color: var(--cor-destaque);
+      box-shadow: 0 6px 20px rgba(200, 144, 58, 0.22);
+      transform: translateY(-2px);
+      color: var(--cor-primaria);
+    }
+
+    .btn-google-review svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .badge-pill-light {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 40px;
+      border: 1.5px solid var(--cor-primaria);
+      background-color: transparent;
+      color: var(--cor-primaria);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-family: var(--fonte-corpo);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .badge-pill-dark {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 40px;
+      background: var(--gradiente-marca);
+      color: #FFFFFF;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-family: var(--fonte-corpo);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      z-index: 1000;
+      background: rgba(251, 248, 242, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar.scrolled {
+      background: rgba(251, 248, 242, 0.98);
+      box-shadow: 0 2px 20px rgba(74, 32, 16, 0.1);
+    }
+
+    .nav-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .brand-logo-img {
+      height: 44px;
+      max-height: 48px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .footer-logo-img {
+      height: 48px;
+      max-height: 52px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 12px;
+      filter: brightness(0) invert(85%) sepia(30%) saturate(1000%) hue-rotate(350deg);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cor-texto-escuro);
+      text-decoration: none;
+      font-family: var(--fonte-corpo);
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cor-secundaria);
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--cor-primaria);
+      font-size: 24px;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--cor-bg-claro);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px;
+      gap: 8px;
+      transform: translateX(100%);
+      transition: transform 0.3s ease-in-out;
+      overflow-y: auto;
+    }
+
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
+
+    .mobile-menu a.mobile-nav-link {
+      color: var(--cor-texto-escuro);
+      text-decoration: none;
+      font-size: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(74, 32, 16, 0.1);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: var(--cor-bg-escuro);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image: url('https://lh3.googleusercontent.com/d/1UkuqK_C-ystb-Wx_RVJZDpT1-VxcaQG0');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(28,10,4,0.72) 0%, rgba(28,10,4,0.88) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 100px 16px 60px 16px;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 40px;
+      padding: 5px 14px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+      font-family: var(--fonte-corpo);
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 5.5vw, 48px);
+      line-height: 1.25;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      margin: 4px 0;
+    }
+
+    .hero-subheadline {
+      font-size: clamp(14px, 2.2vw, 17px);
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 18px;
+      animation: bounce 1.4s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -6px); }
+    }
+
+    .hero-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      z-index: 3;
+      background: var(--gradiente-marca);
+    }
+
+    .sec-differentials {
+      background-color: var(--cor-bg-claro);
+      color: var(--cor-texto-escuro);
+      padding: var(--section-padding);
+      text-align: center;
+    }
+
+    .sec-differentials h2 {
+      font-size: clamp(22px, 4.5vw, 36px);
+      line-height: 1.3;
+      color: var(--cor-primaria);
+    }
+
+    .sec-differentials .subtext {
+      font-size: clamp(14px, 2vw, 16px);
+      color: rgba(58, 35, 24, 0.75);
+      max-width: 560px;
+      margin: 10px auto 28px auto;
+      line-height: 1.6;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .diff-card {
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      padding: 20px 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .diff-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradiente-marca);
+    }
+
+    .diff-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .diff-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(200, 144, 58, 0.12) 0%, rgba(139, 74, 30, 0.06) 100%);
+      border: 1px solid rgba(200, 144, 58, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cor-secundaria);
+      margin-bottom: 18px;
+      transition: all 0.35s ease;
+      flex-shrink: 0;
+    }
+
+    .diff-card:hover .diff-icon-box {
+      background: var(--gradiente-cta);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(139, 74, 30, 0.25);
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    .diff-card h3 {
+      font-size: 17px;
+      line-height: 1.3;
+      color: var(--cor-primaria);
+      margin-bottom: 8px;
+    }
+
+    .diff-card p {
+      font-size: 13.5px;
+      color: rgba(58, 35, 24, 0.75);
+      line-height: 1.6;
+    }
+
+    .sec-services {
+      background-color: var(--cor-bg-alternativo);
+      color: var(--cor-texto-escuro);
+      padding: var(--section-padding);
+      text-align: center;
+    }
+
+    .sec-services h2 {
+      font-size: clamp(22px, 4.5vw, 36px);
+      line-height: 1.3;
+      color: var(--cor-primaria);
+    }
+
+    .sec-services .subtext {
+      font-size: clamp(14px, 2vw, 16px);
+      color: rgba(58, 35, 24, 0.75);
+      max-width: 560px;
+      margin: 10px auto 28px auto;
+      line-height: 1.6;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .service-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(74, 32, 16, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cor-secundaria);
+      box-shadow: 0 10px 30px rgba(74, 32, 16, 0.08);
+    }
+
+    .service-img-wrapper {
+      position: relative;
+      height: 190px;
+      width: 100%;
+      background-color: rgba(200, 144, 58, 0.1);
+    }
+
+    .service-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-badge-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background-color: var(--cor-destaque);
+      color: var(--cor-bg-escuro);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .service-card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .service-card-body h3 {
+      font-size: 17px;
+      line-height: 1.3;
+      color: var(--cor-primaria);
+    }
+
+    .service-hours {
+      font-size: 10.5px;
+      letter-spacing: 0.8px;
+      color: var(--cor-destaque);
+      margin: 6px 0 10px 0;
+      text-transform: uppercase;
+      font-weight: 600;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .service-card-body p {
+      font-size: 13.5px;
+      color: rgba(58, 35, 24, 0.75);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .sec-about {
+      background-color: var(--cor-bg-claro);
+      color: var(--cor-texto-escuro);
+      padding: var(--section-padding);
+    }
+
+    .about-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 58% 42%;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-size: clamp(22px, 4.5vw, 36px);
+      line-height: 1.3;
+      color: var(--cor-primaria);
+      margin-bottom: 14px;
+    }
+
+    .about-text p {
+      font-size: clamp(13.5px, 1.8vw, 15px);
+      color: rgba(58, 35, 24, 0.8);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .stats-box {
+      background-color: #FFFFFF;
+      border-left: 4px solid var(--cor-secundaria);
+      border-radius: 0 10px 10px 0;
+      padding: 18px 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      margin: 20px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .stat-item .stat-num {
+      font-family: var(--fonte-titulo);
+      font-size: 32px;
+      font-weight: 700;
+      background: var(--gradiente-marca);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-item .stat-label {
+      font-size: 11px;
+      color: rgba(26, 14, 6, 0.65);
+      line-height: 1.35;
+    }
+
+    .about-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .gallery-large {
+      grid-column: 1 / -1;
+      height: 210px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .gallery-small {
+      height: 140px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .about-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .about-gallery img:hover {
+      transform: scale(1.04);
+    }
+
+    .sec-reviews {
+      background-color: var(--cor-bg-alternativo);
+      color: var(--cor-texto-escuro);
+      padding: var(--section-padding);
+      text-align: center;
+    }
+
+    .sec-reviews h2 {
+      font-size: clamp(22px, 4.5vw, 36px);
+      line-height: 1.3;
+      color: var(--cor-primaria);
+      margin-bottom: 10px;
+    }
+
+    .sec-reviews .subtext {
+      font-size: clamp(14px, 2vw, 16px);
+      color: rgba(58, 35, 24, 0.75);
+      max-width: 560px;
+      margin: 0 auto 28px auto;
+      line-height: 1.6;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .review-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 22px 18px;
+      text-align: left;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      border: 1px solid rgba(74, 32, 16, 0.06);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .review-card::before {
+      content: '\201C';
+      font-family: var(--fonte-titulo);
+      font-size: 60px;
+      color: rgba(200, 144, 58, 0.15);
+      position: absolute;
+      top: -8px;
+      right: 16px;
+      line-height: 1;
+    }
+
+    .review-stars {
+      color: #FABB05;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .review-text {
+      font-size: 13.5px;
+      color: rgba(58, 35, 24, 0.82);
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--cor-secundaria);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fonte-titulo);
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .review-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--cor-primaria);
+    }
+
+    .review-date {
+      font-size: 10.5px;
+      color: rgba(58, 35, 24, 0.55);
+    }
+
+    .sec-location {
+      background-color: var(--cor-bg-claro);
+      color: var(--cor-texto-escuro);
+      padding: var(--section-padding);
+      border-top: 1px solid rgba(74, 32, 16, 0.08);
+    }
+
+    .location-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .location-container h2 {
+      font-size: clamp(22px, 4.5vw, 36px);
+      line-height: 1.3;
+      color: var(--cor-primaria);
+      margin-bottom: 24px;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .info-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .icon-square {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--gradiente-marca);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #FFFFFF;
+      font-size: 15px;
+    }
+
+    .info-line-text .label {
+      font-family: var(--fonte-titulo);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--cor-primaria);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .info-line-text .value {
+      font-size: 13.5px;
+      color: rgba(58, 35, 24, 0.8);
+      line-height: 1.5;
+    }
+
+    .info-line-text a {
+      color: var(--cor-secundaria);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .info-line-text a:hover {
+      color: var(--cor-primaria);
+      text-decoration: underline;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: clamp(250px, 36vh, 360px);
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    }
+
+    .sec-cta-final {
+      position: relative;
+      background: linear-gradient(135deg, #1C0A04 0%, #2C1A12 50%, #4A2010 100%);
+      padding: clamp(50px, 7vw, 90px) 16px;
+      text-align: center;
+      overflow: hidden;
+      border-top: 1px solid rgba(200, 144, 58, 0.25);
+    }
+
+    .cta-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(ellipse at center, rgba(200, 144, 58, 0.2) 0%, transparent 70%);
+    }
+
+    .cta-final-content {
+      position: relative;
+      z-index: 1;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .sec-cta-final h2 {
+      font-size: clamp(24px, 5vw, 44px);
+      line-height: 1.25;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #FFF0CA 0%, #FAD980 40%, #C8903A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-cta-gold {
+      background: linear-gradient(135deg, #FAD980 0%, #C8903A 100%);
+      color: #1C0A04;
+      font-weight: 700;
+      border: none;
+      box-shadow: 0 6px 24px rgba(200, 144, 58, 0.4);
+    }
+
+    .btn-cta-gold:hover {
+      filter: brightness(1.12);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 30px rgba(200, 144, 58, 0.6);
+    }
+
+    .sec-cta-final p {
+      font-size: clamp(13.5px, 2vw, 17px);
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 580px;
+      margin: 0 auto 28px auto;
+      line-height: 1.6;
+    }
+
+    .footer {
+      background-color: var(--cor-bg-escuro);
+      border-top: 3px solid var(--cor-destaque);
+      padding: 40px 16px 24px 16px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s, transform 0.25s;
+    }
+
+    .social-btn:hover {
+      background: var(--cor-secundaria);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .footer-col h4 {
+      font-family: var(--fonte-titulo);
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 14px;
+    }
+
+    .footer-links a {
+      display: block;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      font-size: 13px;
+      margin-bottom: 8px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--cor-destaque);
+    }
+
+    .footer-contact-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.45;
+    }
+
+    .footer-contact-item i {
+      color: var(--cor-destaque);
+      font-size: 14px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .footer-contact-item a {
+      color: rgba(255, 255, 255, 0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-contact-item a:hover {
+      color: var(--cor-destaque);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: 30px;
+      padding-top: 18px;
+      text-align: center;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-wa-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 24px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      animation: wa-pulse 2s ease-out infinite;
+      transition: transform 0.25s ease;
+    }
+
+    .btn-wa-float:hover {
+      transform: scale(1.1);
+      animation-play-state: paused;
+    }
+
+    @keyframes wa-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+    }
+
+    @media (max-width: 1023px) {
+      .diff-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .location-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --section-padding: 44px 16px;
+      }
+      .nav-links, .nav-cta {
+        display: none;
+      }
+      .hamburger {
+        display: block;
+      }
+      .diff-grid, .services-grid, .reviews-grid, .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .hero-content {
+        padding: 90px 16px 44px 16px;
+        gap: 14px;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+      }
+      .hero-buttons .btn {
+        width: 100%;
+      }
+      .stats-box {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px;
+      }
+      .gallery-small {
+        display: none;
+      }
+      .gallery-large {
+        height: 170px;
+      }
+      .location-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+      .location-buttons .btn {
+        width: 100%;
+      }
+      .btn {
+        width: 100%;
+        max-width: 100%;
+      }
+      .service-card-body .btn, .diff-card .btn, .review-card .btn {
+        width: 100%;
+      }
+      .btn-google-review {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="#hero" class="brand-logo" aria-label="Orbit Gastronomia Página Inicial">
+          <img src="https://lh3.googleusercontent.com/d/1p4--Ht8kefuCLGuhuW-nqKCDXiW1LHOp" alt="Orbit Gastronomia Logo" class="brand-logo-img" onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=1p4--Ht8kefuCLGuhuW-nqKCDXiW1LHOp';">
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#hero">Início</a></li>
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="https://drive.google.com/file/d/1l6En4N1Tys8O2XLvAzF57nxLzuSx-HOc/view" target="_blank" rel="noopener noreferrer">Cardápio</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#avaliacoes">Avaliações</a></li>
+          <li><a href="#servicos">Eventos</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+        </ul>
+
+        <a href="https://wa.me/5519991800556?text=Ol%C3%A1%2C+vim+do+site+e+gostaria+de+fazer+uma+reserva+no+Orbit" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-cta">
+          <i class="fa-brands fa-whatsapp"></i>
+          Reservar Mesa
+        </a>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Abrir Menu Navegação">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#hero" class="mobile-nav-link">Início</a>
+      <a href="#diferenciais" class="mobile-nav-link">Diferenciais</a>
+      <a href="#servicos" class="mobile-nav-link">Serviços</a>
+      <a href="https://drive.google.com/file/d/1l6En4N1Tys8O2XLvAzF57nxLzuSx-HOc/view" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">Cardápio à la Carte</a>
+      <a href="#sobre" class="mobile-nav-link">Sobre</a>
+      <a href="#avaliacoes" class="mobile-nav-link">Avaliações</a>
+      <a href="#servicos" class="mobile-nav-link">Eventos Gastronômicos</a>
+      <a href="#localizacao" class="mobile-nav-link">Localização</a>
+      <a href="https://wa.me/5519991800556?text=Ol%C3%A1%2C+vim+do+site+e+gostaria+de+fazer+uma+reserva+no+Orbit" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top: 20px; width: 100%;">
+        <i class="fa-brands fa-whatsapp"></i> Reservar Mesa
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content reveal">
+        <div class="hero-badges">
+          <span class="hero-badge"><i class="fa-solid fa-location-dot"></i> Limeira, SP</span>
+          <span class="hero-badge">✦ Carlton Hotel</span>
+        </div>
+
+        <h1>
+          A Gastronomia de Hotel que Limeira <span class="text-gradient">Merecia</span>
+        </h1>
+
+        <p class="hero-subheadline">
+          Café da manhã, almoço e jantar à la carte em um ambiente tropical único.
+          Sem precisar ser hóspede — apenas apreciar uma boa mesa.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="https://wa.me/5519991800556?text=Ol%C3%A1%2C+vim+do+site+e+gostaria+de+fazer+uma+reserva+no+Orbit" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <i class="fa-brands fa-whatsapp"></i> Reservar Minha Mesa
+          </a>
+          <a href="https://drive.google.com/file/d/1l6En4N1Tys8O2XLvAzF57nxLzuSx-HOc/view" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+            <i class="fa-solid fa-book-open"></i> Ver Cardápio à la Carte
+          </a>
+        </div>
+      </div>
+
+      <a href="#diferenciais" class="hero-scroll" aria-label="Rolar para baixo">
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+
+      <div class="hero-line"></div>
+    </section>
+
+    <section class="sec-differentials" id="diferenciais">
+      <div class="reveal">
+        <span class="badge-pill-light">Por que o Orbit</span>
+        <h2>Uma <span class="text-gradient-brand">Experiência</span> Completa.</h2>
+        <p class="subtext">Quatro razões para o Orbit ser o endereço gastronômico favorito de Limeira.</p>
+      </div>
+
+      <div class="diff-grid">
+        <div class="diff-card reveal">
+          <div class="diff-icon-box" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 21h16"/>
+              <path d="M6 21V10a6 6 0 0 1 12 0v11"/>
+              <path d="M10 21v-5a2 2 0 0 1 4 0v5"/>
+              <circle cx="12" cy="7" r="1.5"/>
+            </svg>
+          </div>
+          <h3>Aberto a Todos</h3>
+          <p>Você não precisa ser hóspede do Carlton para viver esta experiência. Nossa cozinha é aberta a qualquer pessoa que valorize uma boa mesa em Limeira.</p>
+        </div>
+
+        <div class="diff-card reveal">
+          <div class="diff-icon-box" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/>
+              <path d="M3 17a9 9 0 0 1 18 0H3z"/>
+              <path d="M2 20h20"/>
+              <circle cx="12" cy="11.5" r="1.2" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3>Três Momentos no Dia</h3>
+          <p>Do café da manhã ao jantar à la carte — o Orbit acompanha sua jornada do dia inteiro com cardápio elaborado e serviço de excelência em cada refeição.</p>
+        </div>
+
+        <div class="diff-card reveal">
+          <div class="diff-icon-box" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22C12 22 12 13 19 6"/>
+              <path d="M12 18C15 15 19.5 15 21 12"/>
+              <path d="M12 14C15 11.5 18 9 19.5 6"/>
+              <path d="M12 22C12 22 12 13 5 6"/>
+              <path d="M12 18C9 15 4.5 15 3 12"/>
+              <path d="M12 14C9 11.5 6 9 4.5 6"/>
+              <path d="M12 22V10"/>
+            </svg>
+          </div>
+          <h3>Ambiente Tropical Único</h3>
+          <p>Rodeado por palmeiras e com vista para a piscina, nosso salão semi-aberto transforma cada refeição em uma experiência sensorial inesquecível.</p>
+        </div>
+
+        <div class="diff-card reveal">
+          <div class="diff-icon-box" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 22h8"/>
+              <path d="M12 15v7"/>
+              <path d="M12 15a7 7 0 0 0 7-7V3H5v5a7 7 0 0 0 7 7z"/>
+              <path d="M8 7h8"/>
+            </svg>
+          </div>
+          <h3>Espaço para Eventos</h3>
+          <p>Aniversários, confraternizações e celebrações corporativas ganham outro nível no ambiente sofisticado do Orbit, com equipe dedicada e menu personalizado.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-services" id="servicos">
+      <div class="reveal">
+        <span class="badge-pill-light">Nossos Serviços</span>
+        <h2>Do Café ao Jantar,<br>Temos a <span class="text-gradient">Mesa Certa</span> para Você</h2>
+        <p class="subtext">Três momentos gastronômicos por dia e um espaço exclusivo para seus eventos.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=600&q=80" alt="Mesa de café da manhã farta — Orbit Gastronomia Limeira" loading="lazy" onerror="this.src='https://placehold.co/600x400/4A2010/FFFFFF?text=Orbit+Cafe+da+Manha'">
+          </div>
+          <div class="service-card-body">
+            <h3>Café da Manhã</h3>
+            <div class="service-hours">
+              <span>SEG–SEX: 6H30 ÀS 22H</span>
+              <span>SÁB, DOM E FERIADOS: 7H ÀS 22H30</span>
+            </div>
+            <p>Um início de dia à altura de quem escolhe o melhor. Buffet completo com produtos frescos, frutas selecionadas, pães artesanais e preparações quentes em ambiente tropical.</p>
+            <a href="https://wa.me/5519991800556?text=Ol%C3%A1%2C+gostaria+de+reservar+para+o+caf%C3%A9+da+manh%C3%A3+no+Orbit" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+              <i class="fa-brands fa-whatsapp"></i> Fazer Reserva
+            </a>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Almoço sofisticado com vista ao jardim — Orbit Gastronomia" loading="lazy" onerror="this.src='https://placehold.co/600x400/4A2010/FFFFFF?text=Orbit+Almoco'">
+          </div>
+          <div class="service-card-body">
+            <h3>Almoço</h3>
+            <div class="service-hours">
+              <span>SEG–SEX: 12H ÀS 15H</span>
+              <span>SÁB, DOM E FERIADOS: 12H ÀS 15H30</span>
+            </div>
+            <p>Uma pausa que vale a viagem. Cardápio elaborado com pratos da gastronomia contemporânea brasileira, servidos em ambiente semi-aberto com vista para a piscina do Carlton.</p>
+            <a href="https://wa.me/5519991800556?text=Ol%C3%A1%2C+gostaria+de+informa%C3%A7%C3%B5es+sobre+o+almo%C3%A7o+no+Orbit" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+              <i class="fa-brands fa-whatsapp"></i> Consultar Disponibilidade
+            </a>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Jantar à la carte com prato gourmet — Orbit Gastronomia Limeira" loading="lazy" onerror="this.src='https://placehold.co/600x400/4A2010/FFFFFF?text=Orbit+Jantar+a+la+Carte'">
+            <span class="service-badge-pill">Cardápio Disponível</span>
+          </div>
+          <div class="service-card-body">
+            <h3>Jantar à la Carte</h3>
+            <div class="service-hours">A PARTIR DAS 19H  •  ATÉ ÀS 22H</div>
+            <p>A noite ganha sofisticação no Orbit. Cada prato é uma composição cuidadosa — ingredientes selecionados, apresentação refinada e serviço personalizado. Acesse nosso cardápio exclusivo.</p>
+            <a href="https://drive.google.com/file/d/1l6En4N1Tys8O2XLvAzF57nxLzuSx-HOc/view" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fa-solid fa-book-open"></i> Acessar Cardápio
+            </a>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80" alt="Salão de eventos elegante — Orbit Gastronomia Limeira" loading="lazy" onerror="this.src='https://placehold.co/600x400/4A2010/FFFFFF?text=Orbit+Eventos'">
+          </div>
+          <div class="service-card-body">
+            <h3>Eventos Gastronômicos</h3>
+            <div class="service-hours">ANIVERSÁRIOS  •  CORPORATIVOS  •  CELEBRAÇÕES</div>
+            <p>Do íntimo ao grandioso — o Orbit transforma seu evento em uma experiência gastronômica inesquecível. Estrutura completa, menu personalizado e a hospitalidade Carlton em cada detalhe.</p>
+            <a href="https://wa.me/5519991800556?text=Ol%C3%A1%2C+gostaria+de+fazer+um+evento+no+Orbit.%0AData%3A%0ATipo+de+evento%3A%0AQuantidade+de+pessoas%3A" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+              <i class="fa-brands fa-whatsapp"></i> Falar com Nossa Equipe
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-about" id="sobre">
+      <div class="about-container">
+        <div class="about-text reveal">
+          <span class="badge-pill-light">Nossa História</span>
+          <h2>Uma Mesa Aberta<br>para Toda Limeira</h2>
+
+          <p>
+            O Orbit Gastronomia nasceu dentro do Carlton Hotel com um propósito simples e ousado: trazer gastronomia de hotel de verdade para toda a cidade de Limeira. Não importa se você é hóspede ou não — nossa cozinha, nosso ambiente e nossa equipe estão prontos para receber qualquer pessoa que aprecie uma boa mesa.
+          </p>
+
+          <p>
+            Do café da manhã ao jantar à la carte, cada momento no Orbit é pensado para surpreender. Nosso cardápio une técnica, criatividade e produtos selecionados em pratos que respeitam o paladar e celebram a gastronomia brasileira — tudo em um ambiente tropical único, com palmeiras, luz natural e aquela sensação de estar em outro lugar sem sair de Limeira.
+          </p>
+
+          <p>
+            Acreditamos que uma boa refeição é um momento de conexão — com pessoas, com sabores, com a vida. Seja para um almoço de negócios, um jantar especial a dois ou a celebração que você sempre quis realizar, o Orbit está pronto para tornar essa experiência memorável.
+          </p>
+
+          <div class="stats-box">
+            <div class="stat-item">
+              <div class="stat-num" data-target="3">0</div>
+              <div class="stat-label">momentos gastronômicos por dia</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num" data-target="7">0</div>
+              <div class="stat-label">dias por semana, sem exceção</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num" data-target="1">0</div>
+              <div class="stat-label">endereço único assim em Limeira</div>
+            </div>
+          </div>
+
+          <a href="https://www.instagram.com/orbitlimeira" target="_blank" rel="noopener noreferrer" class="btn btn-dark-solid">
+            <i class="fa-brands fa-instagram"></i> Seguir no Instagram
+          </a>
+        </div>
+
+        <div class="about-gallery reveal">
+          <div class="gallery-large">
+            <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=800&q=80" alt="Ambiente acolhedor do Orbit Gastronomia — espaço tropical" loading="lazy" onerror="this.src='https://placehold.co/800x500/4A2010/FFFFFF?text=Orbit+Ambiente'">
+          </div>
+          <div class="gallery-small">
+            <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=400&q=80" alt="Pratos elaborados do cardápio Orbit" loading="lazy" onerror="this.src='https://placehold.co/400x300/4A2010/FFFFFF?text=Orbit+Prato'">
+          </div>
+          <div class="gallery-small">
+            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400&q=80" alt="Experiência gastronômica no Orbit Limeira" loading="lazy" onerror="this.src='https://placehold.co/400x300/4A2010/FFFFFF?text=Orbit+Gastronomia'">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-reviews" id="avaliacoes">
+      <div class="reveal">
+        <span class="badge-pill-light">Avaliações do Google</span>
+        <h2>O Que Dizem Nossos Clientes</h2>
+        <p class="subtext">A experiência Orbit contada por quem já provou e aprovou nossos sabores.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card reveal">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">"Um restaurante muito bom! O café da manhã é super completo, tem de tudo, pães, frutas, bolos, frios, sucos, mas o que eu mais gosto é do brownie deles rs. Uma delícia! E mesmo quem não está hospedado pode consumir."</p>
+          <div class="review-author">
+            <div class="review-avatar">L</div>
+            <div>
+              <div class="review-name">Luana B</div>
+              <div class="review-date">Local Guide • Há 10 meses</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">"Ontem estive em limeira e paramos para comer no orbit e é simplesmente maravilhoso e surpreendente, tanto na comida como no atendimento vale muito a pena, com certeza quando for de novo irei novamente!"</p>
+          <div class="review-author">
+            <div class="review-avatar">J</div>
+            <div>
+              <div class="review-name">Julia CMJ</div>
+              <div class="review-date">Avaliação Recente</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">"ÓTIMO PREÇO, ótima comida , ambiente maravilhoso!"</p>
+          <div class="review-author">
+            <div class="review-avatar">N</div>
+            <div>
+              <div class="review-name">Nicolas Souza</div>
+              <div class="review-date">Há 1 semana</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top: 44px; text-align: center;">
+        <a href="https://search.google.com/local/writereview?placeid=ChIJS94fKACByJQRPfllNQxXdZ0" target="_blank" rel="noopener noreferrer" class="btn-google-review">
+          <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Deixe sua avaliação no Google</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec-location" id="localizacao">
+      <div class="location-container">
+        <div class="reveal">
+          <span class="badge-pill-light">Onde Estamos</span>
+          <h2>Encontre o Orbit em Limeira, SP</h2>
+        </div>
+
+        <div class="location-grid">
+          <div class="reveal">
+            <div class="info-line">
+              <div class="icon-square">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="info-line-text">
+                <span class="label">Endereço</span>
+                <span class="value">Carlton Hotel Limeira — Av. Eng. Tristão Guilherme Rolin, 1585<br>Jardim Glória, Limeira – SP</span>
+              </div>
+            </div>
+
+            <div class="info-line">
+              <div class="icon-square">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div class="info-line-text">
+                <span class="label">Horário de Funcionamento</span>
+                <span class="value">Segunda a Sexta: 6h30 às 22h<br>Sábados, Domingos e Feriados: 7h às 22h30</span>
+              </div>
+            </div>
+
+            <div class="info-line">
+              <div class="icon-square">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div class="info-line-text">
+                <span class="label">Reservas e Dúvidas</span>
+                <span class="value"><a href="https://wa.me/5519991800556" target="_blank" rel="noopener noreferrer">+55 19 99180-0556</a></span>
+              </div>
+            </div>
+
+            <div class="info-line">
+              <div class="icon-square">
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+              <div class="info-line-text">
+                <span class="label">Instagram</span>
+                <span class="value"><a href="https://www.instagram.com/orbitlimeira" target="_blank" rel="noopener noreferrer">@orbitlimeira</a></span>
+              </div>
+            </div>
+
+            <div class="location-buttons" style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px;">
+              <a href="https://maps.app.goo.gl/RDViSuhbW58ftoCZ9" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <i class="fa-solid fa-location-arrow"></i> Como Chegar
+              </a>
+              <a href="https://wa.me/5519991800556?text=Ol%C3%A1%2C+vim+do+site+do+Orbit+Gastronomia%21" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+                <i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <iframe 
+              src="https://maps.google.com/maps?q=-22.5532503,-47.4234121&output=embed" 
+              class="map-frame" 
+              loading="lazy" 
+              allowfullscreen 
+              referrerpolicy="no-referrer-when-downgrade" 
+              title="Localização do Orbit Gastronomia em Limeira, SP">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-cta-final">
+      <div class="cta-glow"></div>
+      <div class="cta-final-content reveal">
+        <h2>Reserve Sua Mesa<br>e Viva o <span class="text-gradient-gold">Orbit</span></h2>
+        <p>Café da manhã, almoço ou jantar à la carte — temos a mesa certa para cada momento do seu dia. Faça sua reserva agora pelo WhatsApp.</p>
+        
+        <a href="https://wa.me/5519991800556?text=Ol%C3%A1%2C+vim+do+site+e+gostaria+de+fazer+uma+reserva+no+Orbit" target="_blank" rel="noopener noreferrer" class="btn btn-cta-gold" style="padding: 20px 56px; font-size: 15px;">
+          <i class="fa-brands fa-whatsapp"></i> Reservar Minha Mesa Agora
+        </a>
+        
+        <div style="margin-top: 20px; font-size: 13px; color: rgba(255, 255, 255, 0.35);">
+          Atendimento via WhatsApp  •  Aberto todos os dias da semana
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" aria-label="Orbit Gastronomia">
+          <img src="https://lh3.googleusercontent.com/d/1p4--Ht8kefuCLGuhuW-nqKCDXiW1LHOp" alt="Orbit Gastronomia Logo" class="footer-logo-img" onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=1p4--Ht8kefuCLGuhuW-nqKCDXiW1LHOp';">
+        </a>
+        <p>Gastronomia de Hotel em Limeira — Aberto a todos.</p>
+
+        <div class="social-icons">
+          <a href="https://www.instagram.com/orbitlimeira" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram Orbit">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://wa.me/5519991800556" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp Orbit">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+          <a href="https://search.google.com/local/writereview?placeid=ChIJS94fKACByJQRPfllNQxXdZ0" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Avaliar no Google">
+            <i class="fa-brands fa-google"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Links Rápidos</h4>
+        <div class="footer-links">
+          <a href="#hero">Início</a>
+          <a href="#diferenciais">Nossos Diferenciais</a>
+          <a href="#servicos">Serviços</a>
+          <a href="https://drive.google.com/file/d/1l6En4N1Tys8O2XLvAzF57nxLzuSx-HOc/view" target="_blank" rel="noopener noreferrer">Cardápio à la Carte</a>
+          <a href="#sobre">Sobre o Orbit</a>
+          <a href="#servicos">Eventos</a>
+          <a href="#localizacao">Localização</a>
+          <a href="https://search.google.com/local/writereview?placeid=ChIJS94fKACByJQRPfllNQxXdZ0" target="_blank" rel="noopener noreferrer">Avaliar no Google</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Av. Eng. Tristão Guilherme Rolin, 1585 — Jardim Glória, Limeira – SP</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-clock"></i>
+          <span>Seg–Sex: 6h30–22h | Sáb/Dom/Fer: 7h–22h30</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-brands fa-whatsapp"></i>
+          <a href="https://wa.me/5519991800556" target="_blank" rel="noopener noreferrer">+55 19 99180-0556</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-brands fa-instagram"></i>
+          <a href="https://www.instagram.com/orbitlimeira" target="_blank" rel="noopener noreferrer">@orbitlimeira</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2024 Orbit Gastronomia — Carlton Hotel Limeira. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5519991800556?text=Ol%C3%A1%2C+vim+do+site+do+Orbit+Gastronomia%21" target="_blank" rel="noopener noreferrer" class="btn-wa-float" aria-label="Falar no WhatsApp com o Orbit Gastronomia">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Navbar scroll effect
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 80) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      // Mobile Menu Toggle
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMenu() {
+        const isActive = mobileMenu.classList.toggle('active');
+        document.body.style.overflow = isActive ? 'hidden' : '';
+        hamburgerBtn.querySelector('i').className = isActive ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+      }
+
+      hamburgerBtn.addEventListener('click', toggleMenu);
+
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (mobileMenu.classList.contains('active')) {
+            toggleMenu();
+          }
+        });
+      });
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // Scroll Reveal Animation (IntersectionObserver)
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -36px 0px'
+      });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // Animated Counters for Stats Box
+      const statNumbers = document.querySelectorAll('.stat-num');
+      let statsAnimated = false;
+
+      const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !statsAnimated) {
+            statsAnimated = true;
+            statNumbers.forEach(stat => {
+              const target = parseInt(stat.getAttribute('data-target'), 10);
+              let count = 0;
+              const duration = 1200; // ms
+              const stepTime = Math.max(Math.floor(duration / target), 50);
+
+              const timer = setInterval(() => {
+                count += 1;
+                stat.textContent = count;
+                if (count >= target) {
+                  stat.textContent = target;
+                  clearInterval(timer);
+                }
+              }, stepTime);
+            });
+          }
+        });
+      }, { threshold: 0.5 });
+
+      const statsBox = document.querySelector('.stats-box');
+      if (statsBox) {
+        statsObserver.observe(statsBox);
+      }
+    });
+  </script>
+</body>
+</html>
